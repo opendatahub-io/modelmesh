@@ -60,7 +60,8 @@
     <grpc-version>1.63.2</grpc-version>
     <!-- CVE-2026-56745: Netty Denial of Service via memory exhaustion in SPDY-to-HTTP codec, fixed in 4.1.136.Final -->
     <!-- RHOAIENG-89586: Netty TLS hostname verification bypass, fixed in 4.1.138.Final -->
-    <netty-version>4.1.138.Final</netty-version>
+    <!-- RHAI-150405 et al. (Netty codec-http/codec-http2 CVEs, see commit message): fixed in 4.1.142.Final -->
+    <netty-version>4.1.142.Final</netty-version>
     <litelinks-version>1.7.2</litelinks-version>
     <kv-utils-version>0.5.1</kv-utils-version>
     <etcd-java-version>0.0.24</etcd-java-version>
