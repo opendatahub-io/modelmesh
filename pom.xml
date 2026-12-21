@@ -58,16 +58,15 @@
     <jenkins-build-tag>${env.BUILD_TAG}</jenkins-build-tag>  <!-- set by jenkins -->
 
     <grpc-version>1.63.2</grpc-version>
-    <!-- CVE-2026-56745: Netty Denial of Service via memory exhaustion in SPDY-to-HTTP codec, fixed in 4.1.136.Final -->
-    <!-- RHOAIENG-89586: Netty TLS hostname verification bypass, fixed in 4.1.138.Final -->
-    <netty-version>4.1.138.Final</netty-version>
+    <!-- CVE-2026-42577: no fix in Netty 4.1.x, fixed in 4.2.13.Final -->
+    <netty-version>4.2.22.Final</netty-version>
     <litelinks-version>1.7.2</litelinks-version>
     <kv-utils-version>0.5.1</kv-utils-version>
     <etcd-java-version>0.0.24</etcd-java-version>
     <protobuf-version>3.25.5</protobuf-version>
     <annotation-version>9.0.87</annotation-version>
-    <guava-version>33.7.2-jre</guava-version>
-    <jackson-databind-version>2.18.12</jackson-databind-version>
+    <guava-version>33.8.0-jre</guava-version>
+    <jackson-databind-version>2.23.1</jackson-databind-version>
     <gson-version>2.10.1</gson-version>
     <!-- CVE-2026-43869: Apache Thrift security bypass due to improper certificate validation fixed in 0.23.0 -->
     <!-- CVE-2026-45112: Apache Thrift Denial of Service due to uncontrolled resource allocation fixed in 0.24.0 -->
@@ -76,7 +75,7 @@
          fixed in httpcore5 5.4.3; both httpcore5 and httpcore5-h2 are direct runtime deps of libthrift 0.25.0 -->
     <httpclient5-version>5.6.4</httpclient5-version>
     <eclipse-collections-version>11.1.0</eclipse-collections-version>
-    <log4j2-version>2.25.4</log4j2-version>
+    <log4j2-version>2.26.1</log4j2-version>
     <slf4j-version>1.7.36</slf4j-version>
     <javax-json-version>1.1.4</javax-json-version>
     <datadoghq-version>2.7</datadoghq-version>
@@ -90,6 +89,8 @@
     <junit-version>5.10.2</junit-version>
 
     <zookeeper-version>3.8.8</zookeeper-version>
+    <!-- CVE-2025-11226 (SNYK-JAVA-CHQOSLOGBACK-13169722): logback-core pulled by zookeeper 3.8.8 is 1.3.15, fixed in 1.3.16 -->
+    <logback-version>1.5.38</logback-version>
     <curator-version>5.3.0</curator-version>
 
     <dockerhome>${project.build.directory}/dockerhome</dockerhome>
@@ -412,6 +413,12 @@
       <scope>runtime</scope>
     </dependency>
     <dependency>
+      <!-- Excluded from zookeeper (via litelinks-core) and re-added at the fixed version for CVE-2025-11226 -->
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-core</artifactId>
+      <version>${logback-version}</version>
+    </dependency>
+    <dependency>
       <!-- This dependency is included so that code using the Apache
           commons logging API ends up having the log messages handled by log4j 2.x. -->
       <groupId>org.apache.logging.log4j</groupId>
@@ -445,10 +452,22 @@
       </exclusions>
     </dependency>
 
+    <!-- Netty 4.2 BOM manages classified native artifacts with runtime scope,
+         so the epoll classes must be declared explicitly for compilation.
+         No ppc64le/s390x natives are published; those platforms fall back to NIO. -->
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-transport-classes-epoll</artifactId>
+    </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-transport-native-epoll</artifactId>
       <classifier>linux-x86_64</classifier>
+    </dependency>
+    <!-- Netty 4.2 split netty-codec; ProtobufVarint32FrameDecoder (ProtoSplicer) moved here -->
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-codec-protobuf</artifactId>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
@@ -572,6 +591,11 @@
           <exclusion>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
+          </exclusion>
+          <!-- replaced by explicit logback-core ${logback-version} dependency (CVE-2025-11226) -->
+          <exclusion>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
           </exclusion>
         </exclusions>
       </dependency>

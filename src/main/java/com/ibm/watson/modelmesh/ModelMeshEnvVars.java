@@ -32,7 +32,7 @@ public final class ModelMeshEnvVars {
 
     public static final String GRPC_PORT_ENV_VAR = "MM_SVC_GRPC_PORT";
 
-    /** @deprecated */
+    @Deprecated
     public static final String GRPC_PORT_ENV_VAR_OLD = "TAS_SVC_GRPC_PORT";
 
     public static final String GRPC_MAX_MSG_SIZE_ENV_VAR = "MM_SVC_GRPC_MAX_MSG_SIZE";
@@ -109,14 +109,15 @@ public final class ModelMeshEnvVars {
      * Please use the equivalent "MM_TLS_KEY_CERT_PATH" instead.
      */
     public static final String TLS_KEY_CERT_PATH_ENV_VAR_OLD = "MM_SVC_GRPC_CA_CERT_PATH";
-    /** @deprecated */
+    @Deprecated
     public static final String TLS_KEY_CERT_PATH_ENV_VAR_OLD2 = "TAS_SVC_GRPC_CA_CERT_PATH";
     /**
      * @deprecated Please use "MM_TLS_PRIVATE_KEY_PATH" instead
      */
+    @Deprecated
     public static final String TLS_PRIV_KEY_PATH_ENV_VAR_OLD = "MM_SVC_GRPC_PRIVATE_KEY_PATH";
-    /** @deprecated */
+    @Deprecated
     public static final String TLS_PRIV_KEY_PATH_ENV_VAR_OLD2 = "TAS_SVC_GRPC_PRIVATE_KEY_PATH";
-    /** @deprecated */
+    @Deprecated
     public static final String TLS_PRIV_KEY_PASSPHRASE_ENV_VAR_OLD = "MM_SVC_GRPC_PRIVATE_KEY_PASSPHRASE";
 }
